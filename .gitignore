@@ -1,0 +1,13 @@
+# Local tooling / non-deployment files
+.opencode/
+public/
+TODO.md
+
+# Keep only the final music track; exclude the original duplicate source file
+assets/*.mp3
+!assets/music.mp3
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
