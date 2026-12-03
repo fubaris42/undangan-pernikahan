@@ -4,8 +4,8 @@
    ============================================================ */
 export const WEDDING = {
   meta: {
-    title: 'Arya & Sekar — Undangan Pernikahan',
-    description: 'Undangan pernikahan Arya & Sekar — Sabtu, 12 Desember 2026, Yogyakarta.',
+    title: 'TW KOPLAK & WANITA — Undangan Pernikahan',
+    description: 'Undangan pernikahan TW KOPLAK & WANITA — Sabtu, 12 Desember 2026, Yogyakarta.',
     themeColor: '#14110D',
     credit: 'Undangan Digital · 2026 Built with love by otong'
   },
@@ -24,24 +24,24 @@ export const WEDDING = {
 
   couple: {
     groom: {
-      nick: 'Arya',
-      initial: 'A',
-      full: 'Arya Daniswara',
-      parents: 'Bapak H. Surya Daniswara & Ibu Hj. Ratna Wulandari',
-      instagram: 'https://instagram.com/aryadaniswara',
-      instagramHandle: '@aryadaniswara',
+      nick: 'Koplak',
+      initial: 'K',
+      full: 'TW KOPLAK',
+      parents: 'Bapak Koplak Senior & Ibu Koplakah',
+      instagram: 'https://instagram.com/trl_widi',
+      instagramHandle: '@trl_widi',
       photo: 'assets/img/groom.webp',
-      photoAlt: 'Potret Arya Daniswara'
+      photoAlt: 'Potret  TW KOPLAK'
     },
     bride: {
-      nick: 'Sekar',
-      initial: 'S',
-      full: 'Sekar Anindita',
-      parents: 'Bapak Drs. Bagus Anindito & Ibu Retno Palupi',
-      instagram: 'https://instagram.com/sekarannindita',
-      instagramHandle: '@sekarannindita',
+      nick: 'WANITA',
+      initial: 'W',
+      full: 'WANITA',
+      parents: 'Bapak WANITA Senior & Ibu WANITA',
+      instagram: 'https://instagram.com/a.taqiyy',
+      instagramHandle: '@a.taqiyy',
       photo: 'assets/img/bride.webp',
-      photoAlt: 'Potret Sekar Anindita'
+      photoAlt: 'Potret WANITA'
     }
   },
 
@@ -79,7 +79,7 @@ export const WEDDING = {
   gallery: [
     { src: 'assets/img/g1.webp', alt: 'Cincin pernikahan di tangan kedua mempelai', w: 900, h: 600, caption: 'Janji yang diikat' },
     { src: 'assets/img/g2.webp', alt: 'Meja resepsi dengan dekorasi bunga dan taplak linen', w: 900, h: 600, caption: 'Meja untuk berbagi' },
-    { src: 'assets/img/g3.webp', alt: 'Arya dan Sekar berdiri bersama di tengah hutan musim gugur', w: 900, h: 600, caption: 'Langkah bersama' },
+    { src: 'assets/img/g3.webp', alt: 'TW KOPLAK dan WANITA berdiri bersama di tengah hutan musim gugur', w: 900, h: 600, caption: 'Langkah bersama' },
     { src: 'assets/img/g4.webp', alt: 'Dekorasi meja dengan bunga segar dan lilin', w: 900, h: 1350, caption: 'Detail yang kami siapkan' },
     { src: 'assets/img/g5.webp', alt: 'Buket bunga pada lengkungan kain di taman', w: 900, h: 601, caption: 'Bunga untuk sebuah janji' },
     { src: 'assets/img/g6.webp', alt: 'Dua cincin di atas kain renda', w: 900, h: 600, caption: 'Detail kecil, makna besar' }
@@ -87,8 +87,8 @@ export const WEDDING = {
 
   gift: {
     accounts: [
-      { bank: 'Bank BCA', number: '1234567890', holder: 'Arya Daniswara' },
-      { bank: 'Bank Mandiri', number: '0987654321', holder: 'Sekar Anindita' }
+      { bank: 'Bank BCA', number: '1234567890', holder: 'TW KOPLAK' },
+      { bank: 'Bank Mandiri', number: '0987654321', holder: 'WANITA' }
     ]
   },
 

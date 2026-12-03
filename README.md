@@ -1,4 +1,4 @@
-# Undangan Pernikahan Digital — Arya & Sekar (CSR)
+# Undangan Pernikahan Digital — Koplak & Wanita (CSR)
 
 Undangan satu halaman bergaya **album cover / architectural target**: tipografi raksasa,
 blok warna kontras, bingkai konsentris, ornamen mandala Islami, dan latar vinyl yang
