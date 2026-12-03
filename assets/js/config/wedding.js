@@ -4,8 +4,8 @@
    ============================================================ */
 export const WEDDING = {
   meta: {
-    title: 'TW KOPLAK & WANITA — Undangan Pernikahan',
-    description: 'Undangan pernikahan TW KOPLAK & WANITA — Sabtu, 12 Desember 2026, Yogyakarta.',
+    title: 'KOPLAK & WANITA — Undangan Pernikahan',
+    description: 'Undangan pernikahan KOPLAK & WANITA — Sabtu, 12 Desember 2026, Yogyakarta.',
     themeColor: '#14110D',
     credit: 'Undangan Digital · 2026 Built with love by otong'
   },
@@ -26,12 +26,12 @@ export const WEDDING = {
     groom: {
       nick: 'Koplak',
       initial: 'K',
-      full: 'TW KOPLAK',
+      full: 'KOPLAK',
       parents: 'Bapak Koplak Senior & Ibu Koplakah',
       instagram: 'https://instagram.com/trl_widi',
       instagramHandle: '@trl_widi',
       photo: 'assets/img/groom.webp',
-      photoAlt: 'Potret  TW KOPLAK'
+      photoAlt: 'Potret  KOPLAK'
     },
     bride: {
       nick: 'WANITA',
@@ -81,7 +81,7 @@ export const WEDDING = {
   gallery: [
     { src: 'assets/img/g1.webp', alt: 'Cincin pernikahan di tangan kedua mempelai', w: 900, h: 600, caption: 'Janji yang diikat' },
     { src: 'assets/img/g2.webp', alt: 'Meja resepsi dengan dekorasi bunga dan taplak linen', w: 900, h: 600, caption: 'Meja untuk berbagi' },
-    { src: 'assets/img/g3.webp', alt: 'TW KOPLAK dan WANITA berdiri bersama di tengah hutan musim gugur', w: 900, h: 600, caption: 'Langkah bersama' },
+    { src: 'assets/img/g3.webp', alt: 'KOPLAK dan WANITA berdiri bersama di tengah hutan musim gugur', w: 900, h: 600, caption: 'Langkah bersama' },
     { src: 'assets/img/g4.webp', alt: 'Dekorasi meja dengan bunga segar dan lilin', w: 900, h: 1350, caption: 'Detail yang kami siapkan' },
     { src: 'assets/img/g5.webp', alt: 'Buket bunga pada lengkungan kain di taman', w: 900, h: 601, caption: 'Bunga untuk sebuah janji' },
     { src: 'assets/img/g6.webp', alt: 'Dua cincin di atas kain renda', w: 900, h: 600, caption: 'Detail kecil, makna besar' }
@@ -89,7 +89,7 @@ export const WEDDING = {
 
   gift: {
     accounts: [
-      { bank: 'Bank BCA', number: '1234567890', holder: 'TW KOPLAK' },
+      { bank: 'Bank BCA', number: '1234567890', holder: 'KOPLAK' },
       { bank: 'Bank Mandiri', number: '0987654321', holder: 'WANITA' }
     ]
   },
