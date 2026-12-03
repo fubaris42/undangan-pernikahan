@@ -1,0 +1,18 @@
+# Files that must not be uploaded as static assets.
+
+# Repo/tooling
+.git
+.gitignore
+.opencode
+.wrangler
+public
+TODO.md
+README.md
+wrangler.jsonc
+.assetsignore
+
+# Source artwork (runtime uses assets/ornaments/*.webp only)
+assets/svgs
+
+# Duplicate source track (runtime uses assets/music.mp3)
+assets/Mozart*.mp3

@@ -1,5 +1,6 @@
 # Local tooling / non-deployment files
 .opencode/
+.wrangler/
 public/
 TODO.md
 

@@ -263,8 +263,9 @@ body.is-locked .skip-link { display: none; }
 .noscript h1 { font-family: var(--font-display); text-transform: uppercase; }
 
 /* Shorter viewports: compress the stack rather than dropping content.
-   Only the decorative footnote + seal fold away. */
-@media (max-height: 800px) {
+   Only the decorative footnote + seal fold away. The desktop query reaches
+   900px because the full stack (with note) needs ~846px at 1440 wide. */
+@media (max-height: 800px), (min-width: 761px) and (max-height: 900px) {
   .cover__content { padding-block: .5rem; }
   .cover__note, .cover__seal { display: none; }
   .cover__names { margin-top: .7rem; }

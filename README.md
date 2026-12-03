@@ -134,8 +134,8 @@ Tambahkan `?to=` pada URL (query **sebelum** hash). Nama tamu muncul di cover da
 otomatis mengisi kolom nama RSVP.
 
 ```
-https://fubaris42.github.io/undangan-pernikahan/?to=Bapak%20Andi%20Wijaya
-https://fubaris42.github.io/undangan-pernikahan/?to=Ibu+Sari#/galeri
+https://undangan-triwidi.fubar3-14is42.workers.dev/?to=Bapak%20Andi%20Wijaya
+https://undangan-triwidi.fubar3-14is42.workers.dev/?to=Ibu+Sari#/galeri
 ```
 
 - Spasi boleh `%20` atau `+`; karakter `&` ditulis `%26`.
@@ -157,9 +157,32 @@ Buka `http://127.0.0.1:4173/?to=Bapak+Andi`.
 
 ---
 
-## 5. Deploy ke GitHub Pages
+## 5. Deploy (Cloudflare Workers)
 
-Repo saat ini: <https://github.com/fubaris42/undangan-pernikahan>
+Situs ini statis (tanpa backend, tanpa build step), jadi cukup diunggah sebagai
+static assets:
+
+```bash
+npx wrangler deploy
+```
+
+- Konfigurasi ada di **`wrangler.jsonc`** (`name: undangan-triwidi`,
+  `assets.directory: "."`). Ganti `name` untuk mengganti label subdomain.
+- File yang tidak ikut diunggah diatur di **`.assetsignore`** (`.git`, `.wrangler`,
+  `assets/svgs`, duplikat mp3, dan file tooling lain).
+- URL produksi:
+  <https://undangan-triwidi.fubar3-14is42.workers.dev>
+- Domain sendiri: **Workers & Pages → Settings → Domains & Routes → Add custom
+  domain** (DNS domain harus di Cloudflare).
+
+Catatan: Workers static assets membalas permintaan `Range` dengan `200` + file penuh
+(bukan `206`). Audio latar sudah dipangkas ke paruh pertama (2:58 dari 6:06) dan
+dikompres mono 64 kbps (~1,4 MB), jadi loop-nya cepat dan hemat data. Bila masih ada
+masalah pemutaran di Safari, pindah ke Cloudflare Pages.
+
+### Alternatif: GitHub Pages
+
+Repo: <https://github.com/fubaris42/undangan-pernikahan>
 
 1. Buka **Settings → Pages**.
 2. **Source:** pilih **Deploy from a branch**.
@@ -167,8 +190,7 @@ Repo saat ini: <https://github.com/fubaris42/undangan-pernikahan>
 4. Tunggu 1–3 menit dan buka
    `https://fubaris42.github.io/undangan-pernikahan/`.
 
-Tidak perlu workflow CI, Node, atau Cloudflare Worker. Jika ingin domain sendiri,
-atur di **Settings → Pages → Custom domain**.
+Tidak perlu workflow CI, Node, atau Cloudflare Worker.
 
 ---
 
