@@ -13,7 +13,6 @@ export function renderClosing() {
     ${ornament('burst', { className: 'closing__ornament ornament--spin ornament--draw', delay: 350, opacity: .4 })}
     <div class="closing__rings" aria-hidden="true">${rings}</div>
     <div class="closing__inner reveal reveal--grand">
-      ${ornament('flower', { className: 'ornament--inline closing__flower ornament--draw', delay: 260, opacity: .65 })}
       <p class="closing__text">apabila Bapak/Ibu/Saudara berkenan hadir dan memberikan doa restu. Sampai berjumpa di hari bahagia kami.</p>
       <p class="closing__names">
         ${esc(couple.groom.nick)} <span class="amp">&amp;</span> ${esc(couple.bride.nick)}

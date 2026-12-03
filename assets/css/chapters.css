@@ -314,7 +314,6 @@
 .events__ornament { top: 3%; right: 2%; --orn-size: clamp(6.5rem, 13vw, 10rem); }
 .story__ornament { left: 50%; top: 50%; translate: -50% -50%; --orn-size: clamp(11rem, 24vw, 17rem); }
 .closing__ornament { left: 50%; top: 50%; translate: -50% -50%; --orn-size: clamp(15rem, 36vw, 28rem); }
-.closing__flower { --orn-size: clamp(3.5rem, 7vw, 5rem); }
 .footer__ornament { top: .9rem; left: 50%; translate: -50% 0; --orn-size: clamp(11rem, 26vw, 19rem); }
 
 /* --- Embedded venue map --- */
@@ -352,7 +351,6 @@
   .couple__grid { grid-template-columns: 1fr 1fr; gap: clamp(4rem, 8vw, 7rem); }
   .couple__amp { display: grid; }
   .story__layout { grid-template-columns: .8fr 1.2fr; gap: clamp(4rem, 8vw, 7rem); align-items: start; }
-  .rsvp__grid { grid-template-columns: 1.05fr .95fr; gap: 1.5rem; }
 }
 @media (min-width: 1000px) {
   .hero__grid { grid-template-columns: 1.1fr .9fr; gap: clamp(3rem, 7vw, 6rem); }

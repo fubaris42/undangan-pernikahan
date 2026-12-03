@@ -1,5 +1,5 @@
-/* Chapter 09 — RSVP form + live localStorage guestbook + WhatsApp. */
-import { $, $$, esc, cleanText, formatEntryTime, whatsAppDigits } from '../core/utils.js';
+/* Chapter 09 — RSVP form + WhatsApp. */
+import { $, $$, cleanText, whatsAppDigits } from '../core/utils.js';
 import { icon } from '../core/dom.js';
 import { WEDDING } from '../config/wedding.js';
 import { chapterShell } from './chapter.js';
@@ -52,77 +52,23 @@ export function renderRsvp() {
         </div>
         <p class="form-note">Ucapan tersimpan di perangkat ini dan akan tampil di buku tamu. Dengan mengirim, Anda juga membuka WhatsApp untuk meneruskan konfirmasi kepada mempelai.</p>
       </form>
-
-      <aside class="guestbook reveal" style="--reveal-delay:120ms" aria-labelledby="guestbook-title">
-        <div class="guestbook__head">
-          <h3 class="h3" id="guestbook-title">Ucapan &amp; Doa</h3>
-          <span class="guestbook__count"><span id="guestCount">0</span> ucapan</span>
-        </div>
-        <div class="empty" id="guestbookEmpty">
-          ${icon('heart-hand')}
-          <p>Belum ada ucapan di perangkat ini. Jadilah yang pertama menuliskan doa untuk ${esc(WEDDING.couple.groom.nick)} &amp; ${esc(WEDDING.couple.bride.nick)}.</p>
-        </div>
-        <ul class="guestbook__list" id="guestbookList" aria-label="Daftar ucapan tamu"></ul>
-      </aside>
     </div>
   `);
 }
 
 export function initRsvp({ guestName = '', toast }) {
   const form = $('#rsvpForm');
-  const list = $('#guestbookList');
-  if (!form || !list) return;
+  if (!form) return;
 
   const coupleLabel = `${WEDDING.couple.groom.nick} & ${WEDDING.couple.bride.nick}`;
   const store = createGuestbookStore(coupleLabel);
-  const empty = $('#guestbookEmpty');
-  const count = $('#guestCount');
   const input = $('#guestInput');
   const status = $('#formStatus');
   const statusText = $('#formStatusText');
   const radios = $$('input[name="attendance"]', form);
   let statusTimer = null;
-  let entries = store.load();
 
   if (input && guestName) input.value = guestName;
-
-  function render() {
-    if (count) count.textContent = String(entries.length);
-    if (empty) empty.style.display = entries.length ? 'none' : 'flex';
-    const fragment = document.createDocumentFragment();
-
-    entries.forEach((entry) => {
-      const li = document.createElement('li');
-      li.className = 'entry';
-
-      const top = document.createElement('div');
-      top.className = 'entry__top';
-      const name = document.createElement('span');
-      name.className = 'entry__name';
-      name.textContent = entry.name;
-      const badge = document.createElement('span');
-      badge.className = `badge ${entry.attendance === 'Hadir' ? '' : 'badge--muted'}`;
-      badge.textContent = entry.attendance;
-      top.append(name, badge);
-      li.append(top);
-
-      if (entry.message) {
-        const message = document.createElement('p');
-        message.className = 'entry__msg';
-        message.textContent = entry.message;
-        li.append(message);
-      }
-
-      const meta = document.createElement('p');
-      meta.className = 'entry__meta';
-      const guests = entry.attendance === 'Hadir' ? ` · ${entry.guests} orang` : '';
-      meta.textContent = `${formatEntryTime(entry.ts)}${guests}`;
-      li.append(meta);
-      fragment.append(li);
-    });
-
-    list.replaceChildren(fragment);
-  }
 
   function showStatus(message) {
     if (!status || !statusText) return;
@@ -172,8 +118,6 @@ export function initRsvp({ guestName = '', toast }) {
     return `https://wa.me/${digits}?text=${encodeURIComponent(lines.join('\n'))}`;
   }
 
-  render();
-
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!validate()) return;
@@ -188,12 +132,6 @@ export function initRsvp({ guestName = '', toast }) {
       ts: Date.now()
     });
     if (!entry) return;
-
-    entries.unshift(entry);
-    entries = entries.slice(0, 100);
-    const saved = store.save(entries);
-    render();
-    if (!saved) toast('Penyimpanan perangkat penuh. Ucapan tetap dapat dikirim via WhatsApp.', 'error');
 
     showStatus(action === 'wa'
       ? 'Ucapan tersimpan. Membuka WhatsApp untuk mengirim konfirmasi…'
