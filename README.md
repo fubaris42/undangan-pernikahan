@@ -50,7 +50,8 @@ assets/
       clipboard.js      ← salin rekening/alamat + fallback
       loader.js         ← pemuat script CDN
     components/
-      chapter.js        ← shell chapter (frame, indeks, judul)
+      chapter.js        ← shell chapter (frame, indeks, judul, ornamen sudut)
+      ornament.js       ← pabrik ornamen SVG garis yang "emerge" saat discroll
       hero.js verse.js couple.js countdown.js events.js
       story.js gallery.js gift.js rsvp.js closing.js
       dock.js toast.js calendar.js
@@ -60,6 +61,7 @@ assets/
       scroll.js         ← sinkronisasi Lenis <-> ScrollTrigger
       borders.js        ← scrub ring, ekspansi bingkai, pin cerita
       reveal.js         ← reveal IntersectionObserver + aktivasi timeline
+      pointer.js        ← kursor trailing, tombol magnetik, spotlight kartu
   img/                  ← foto WebP + og.jpg
   ornaments/            ← mask mandala WebP (dari assets/svgs)
   svgs/                 ← sumber SVG ornamen Islami
@@ -82,7 +84,7 @@ Buka **`assets/js/config/wedding.js`**. Semua data pernikahan ada di objek `WEDD
 |---|---|
 | `couple.groom` / `couple.bride` | Nama panggilan, nama lengkap, orang tua, Instagram, foto |
 | `event.dateISO` / `event.endISO` | Tanggal & jam akad/resepsi (format ISO 8601, `+07:00` = WIB) |
-| `event.venue` | Nama gedung, alamat, link Google Maps |
+| `event.venue` | Nama gedung, alamat, link Google Maps, URL pratinjau peta (`mapEmbed`) |
 | `gift.accounts` | Rekening (`bank`, `number`, `holder`) |
 | `whatsapp` | Nomor WhatsApp mempelai (`628…` atau `08…`) |
 | `verse` | Ayat, terjemahan, dan sumber |
@@ -97,6 +99,11 @@ Buka **`assets/js/config/wedding.js`**. Semua data pernikahan ada di objek `WEDD
 - Timpa file di `assets/img/` dengan nama yang sama, atau ubah `photo`/`gallery[].src`.
 - Ornamen mandala dipakai dari `assets/ornaments/` (ganti path di `assets.ornaments`).
   File sumber SVG berada di `assets/svgs/`.
+- Ornamen garis (bintang-8, arch, burst, bunga, vine, sudut, lattice) dirender inline
+  oleh `assets/js/components/ornament.js` dan muncul ("emerge") saat discroll —
+  ukuran/posisi per chapter ada di `assets/css/chapters.css` (`.ornament--*`).
+- Pratinjau peta lokasi resepsi memakai iframe `output=embed` tanpa API key; ganti
+  URL-nya di `event.venue.mapEmbed`.
 
 ### Mengganti tema
 

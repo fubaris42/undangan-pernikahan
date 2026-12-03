@@ -13,7 +13,8 @@
   --paper: #FBF7EE;
 
   /* --- Typography --- */
-  --font-display: 'Anton', 'Arial Black', Impact, sans-serif;
+  --font-display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --fw-display: 500;
   --font-body: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-accent: 'Cormorant Garamond', Georgia, serif;
 
@@ -24,15 +25,15 @@
   --fs-year: clamp(5rem, 12vw, 11rem);
   --fs-count: clamp(2.5rem, 8.5vw, 6.5rem);
   --fs-h3: clamp(1.5rem, 2.6vw, 2.25rem);
-  --fs-body: clamp(.95rem, 1.2vw, 1.0625rem);
+  --fs-body: clamp(1rem, 1.25vw, 1.125rem);
   --fs-small: .8125rem;
   --fs-label: .625rem;
   --fs-micro: .5625rem;
 
-  --lh-display: .84;
+  --lh-display: .96;
   --lh-tight: 1.1;
   --lh-body: 1.7;
-  --tracking-display: -.02em;
+  --tracking-display: -.005em;
   --tracking-label: .3em;
   --tracking-wide: .18em;
 
@@ -45,6 +46,10 @@
   --frame-color: rgba(216, 178, 76, .55);
   --concentric-gap-1: .55rem;
   --concentric-gap-2: 1.1rem;
+
+  /* --- Blueprint grid wash --- */
+  --grid-size: clamp(3rem, 6vw, 4.25rem);
+  --grid-line: rgba(246, 241, 231, .045);
 
   /* --- Layout --- */
   --gutter: clamp(2rem, 6vw, 4.5rem);
@@ -64,7 +69,7 @@
   /* --- Active chapter theme (overridden per chapter) --- */
   --bg: var(--ink);
   --fg: var(--ivory);
-  --muted: #B9AE9A;
+  --muted: #C4BAA8;
   --line: rgba(246, 241, 231, .2);
   --accent: var(--acid);
   --accent-ink: var(--ink);
@@ -77,7 +82,7 @@
 .theme-ink {
   --bg: var(--ink);
   --fg: var(--ivory);
-  --muted: #B9AE9A;
+  --muted: #C4BAA8;
   --line: rgba(246, 241, 231, .2);
   --accent: var(--acid);
   --accent-ink: var(--ink);
@@ -87,7 +92,7 @@
 .theme-ivory {
   --bg: var(--ivory);
   --fg: var(--ink);
-  --muted: #6E685F;
+  --muted: #5C554A;
   --line: rgba(20, 17, 13, .2);
   --accent: #7A5E33;
   --accent-ink: var(--ivory);
@@ -97,7 +102,7 @@
 .theme-linen {
   --bg: var(--linen);
   --fg: var(--ink);
-  --muted: #5C554B;
+  --muted: #4E483E;
   --line: rgba(20, 17, 13, .2);
   --accent: var(--ink);
   --accent-ink: var(--ivory);
@@ -107,7 +112,7 @@
 .theme-gold {
   --bg: var(--gold);
   --fg: var(--ink);
-  --muted: #4A3A15;
+  --muted: #403212;
   --line: rgba(20, 17, 13, .28);
   --accent: var(--ink);
   --accent-ink: var(--ivory);
@@ -117,7 +122,7 @@
 .theme-paper {
   --bg: var(--paper);
   --fg: var(--ink);
-  --muted: #6E685F;
+  --muted: #5C554A;
   --line: rgba(20, 17, 13, .2);
   --accent: #7A5E33;
   --accent-ink: var(--ivory);
@@ -125,11 +130,14 @@
   --card: rgba(20, 17, 13, .02);
 }
 
+/* Light chapters etch the blueprint grid in ink instead of ivory. */
+.theme-ivory, .theme-linen, .theme-gold, .theme-paper { --grid-line: rgba(20, 17, 13, .055); }
+
 /* Chapters that reveal the canvas behind them stay transparent. */
 .theme-hero, .theme-closing {
   --bg: transparent;
   --fg: var(--ivory);
-  --muted: #B9AE9A;
+  --muted: #C4BAA8;
   --line: rgba(246, 241, 231, .22);
   --accent: var(--acid);
   --accent-ink: var(--ink);

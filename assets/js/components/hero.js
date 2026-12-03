@@ -3,15 +3,17 @@ import { esc } from '../core/utils.js';
 import { icon } from '../core/dom.js';
 import { WEDDING } from '../config/wedding.js';
 import { chapterShell } from './chapter.js';
+import { ornament } from './ornament.js';
 
 export function renderHero() {
   const { couple, event } = WEDDING;
   const rings = Array.from({ length: 6 }, () => '<i></i>').join('');
 
   return chapterShell('hero', `
+    ${ornament('star8', { className: 'hero__ornament ornament--spin ornament--float', delay: 550, opacity: .38 })}
     <div class="hero__rings" aria-hidden="true">${rings}</div>
     <div class="hero__grid">
-      <div class="hero__copy reveal">
+      <div class="hero__copy reveal reveal--grand">
         <p class="eyebrow">${esc(WEDDING.chapters.hero.eyebrow)}</p>
         <h1 class="display hero__title" id="hero-title">
           <span class="line">${esc(couple.groom.nick)}</span>

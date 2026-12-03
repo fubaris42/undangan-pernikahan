@@ -43,7 +43,7 @@ main { display: block; }
 .skip-link {
   position: fixed; top: .75rem; left: .75rem; z-index: 140;
   padding: .75rem 1.1rem; background: var(--acid); color: var(--ink);
-  font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
   text-decoration: none; transform: translateY(-180%); transition: transform var(--dur-fast);
 }
 .skip-link:focus { transform: translateY(0); }
@@ -74,7 +74,7 @@ body.is-locked .skip-link { display: none; }
 /* --- Typography utilities --- */
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   text-transform: uppercase;
   line-height: var(--lh-display);
   letter-spacing: var(--tracking-display);
@@ -88,8 +88,8 @@ body.is-locked .skip-link { display: none; }
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--fs-h3);
-  font-weight: 400;
-  line-height: 1;
+  font-weight: var(--fw-display);
+  line-height: 1.12;
   letter-spacing: -.01em;
   text-transform: uppercase;
 }
@@ -102,6 +102,11 @@ body.is-locked .skip-link { display: none; }
 }
 .eyebrow::before { content: ""; width: 2.2rem; height: var(--border-w); background: currentColor; }
 .eyebrow--center::after { content: ""; width: 2.2rem; height: var(--border-w); background: currentColor; }
+.eyebrow::before, .eyebrow--center::after { transition: transform .9s var(--ease) .25s; }
+.eyebrow::before { transform-origin: left center; }
+.eyebrow--center::after { transform-origin: right center; }
+.js .reveal:not(.is-visible) .eyebrow::before,
+.js .reveal:not(.is-visible) .eyebrow--center::after { transform: scaleX(0); }
 .lede {
   margin: 0; max-width: 52ch;
   color: var(--muted); font-size: var(--fs-body); line-height: var(--lh-body);
@@ -116,13 +121,16 @@ body.is-locked .skip-link { display: none; }
   letter-spacing: var(--tracking-wide); text-transform: uppercase;
 }
 
-/* --- Reveal fallback (IntersectionObserver, no library required) --- */
+/* --- Reveal fallback (IntersectionObserver, no library required) ---
+   Bigger travel + slower ease so entrances are unmistakable. */
 .js .reveal {
-  opacity: 0; transform: translateY(26px);
-  transition: opacity .8s var(--ease), transform .8s var(--ease);
+  opacity: 0; transform: translateY(42px);
+  transition: opacity .95s var(--ease), transform .95s var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .js .reveal.is-visible { opacity: 1; transform: none; }
+.js .reveal--grand { transform: translateY(58px) scale(.97); transition-duration: 1.15s, 1.15s; }
+.js .reveal--bloom { transform: scale(.82); transition-duration: 1.4s, 1.4s; }
 
 /* ============================================================
    COVER — album-cover envelope
@@ -187,6 +195,7 @@ body.is-locked .skip-link { display: none; }
 }
 .cover__names {
   display: flex; flex-direction: column; align-items: center;
+  gap: .08em;
   margin: 1.4rem 0 0;
   font-family: var(--font-display); font-weight: 400;
   font-size: var(--fs-cover); line-height: var(--lh-display);
@@ -253,13 +262,20 @@ body.is-locked .skip-link { display: none; }
 }
 .noscript h1 { font-family: var(--font-display); text-transform: uppercase; }
 
-@media (max-height: 620px) {
+/* Shorter viewports: compress the stack rather than dropping content.
+   Only the decorative footnote + seal fold away. */
+@media (max-height: 800px) {
   .cover__content { padding-block: .5rem; }
-  .cover__fullnames, .cover__note, .cover__seal { display: none; }
-  .cover__names { margin-top: .6rem; }
+  .cover__note, .cover__seal { display: none; }
+  .cover__names { margin-top: .7rem; }
+  .cover__fullnames { margin-top: .7rem; }
   .cover__date { margin-top: .8rem; }
   .cover__guest { margin-top: 1rem; padding-top: .7rem; }
   .cover__actions { margin-top: 1rem; }
+}
+@media (max-height: 640px) {
+  .cover__fullnames { display: none; }
+  .cover__names { font-size: clamp(2.4rem, 9vw, 5.5rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,6 +5,7 @@ import { createGrooves } from './background.js';
 import { initSmoothScroll } from './scroll.js';
 import { initScrollScenes } from './borders.js';
 import { initReveals } from './reveal.js';
+import { initPointerEffects } from './pointer.js';
 
 function updateProgress() {
   const bar = document.getElementById('scrollProgress');
@@ -19,6 +20,7 @@ export async function initMotion({ config, router }) {
     smooth: null,
     grooves: null,
     context: null,
+    pointer: null,
     disposed: false
   };
   const reduced = window.matchMedia(config.reducedQuery).matches;
@@ -29,6 +31,8 @@ export async function initMotion({ config, router }) {
     reducedMotion: reduced
   });
   state.grooves.start();
+
+  state.pointer = initPointerEffects();
 
   window.addEventListener('scroll', updateProgress, { passive: true });
   window.addEventListener('resize', updateProgress);
@@ -70,6 +74,7 @@ export function disposeMotion(state, router) {
   state.disposed = true;
   state.smooth?.destroy?.();
   state.grooves?.destroy?.();
+  state.pointer?.dispose?.();
   state.media?.revert?.();
   state.context?.revert?.();
   router?.setLenis(null);

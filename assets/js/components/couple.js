@@ -3,6 +3,7 @@ import { esc } from '../core/utils.js';
 import { icon } from '../core/dom.js';
 import { WEDDING } from '../config/wedding.js';
 import { chapterShell } from './chapter.js';
+import { ornament } from './ornament.js';
 
 function person(key) {
   const p = WEDDING.couple[key];
@@ -25,6 +26,7 @@ function person(key) {
 
 export function renderCouple() {
   return chapterShell('mempelai', `
+    ${ornament('flower', { className: 'mempelai__ornament ornament--spin', delay: 420, opacity: .3 })}
     <div class="couple__grid">
       ${person('groom')}
       <div class="couple__amp" aria-hidden="true">&amp;</div>

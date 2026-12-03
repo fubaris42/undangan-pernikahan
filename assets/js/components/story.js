@@ -2,6 +2,7 @@
 import { esc } from '../core/utils.js';
 import { WEDDING } from '../config/wedding.js';
 import { chapterShell } from './chapter.js';
+import { ornament } from './ornament.js';
 
 export function renderStory() {
   const items = WEDDING.story.map((item, index) => `
@@ -14,6 +15,7 @@ export function renderStory() {
   return chapterShell('cerita', `
     <div class="story__layout">
       <div class="story__visual" aria-hidden="true">
+        ${ornament('flower', { className: 'story__ornament ornament--spin', delay: 350, opacity: .5 })}
         <div class="story__visual-ring"></div>
         <span class="story__year" id="storyYear">${esc(WEDDING.story[0]?.year || '')}</span>
       </div>

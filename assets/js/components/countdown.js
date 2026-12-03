@@ -3,6 +3,7 @@ import { esc, pad } from '../core/utils.js';
 import { icon } from '../core/dom.js';
 import { WEDDING } from '../config/wedding.js';
 import { chapterShell } from './chapter.js';
+import { ornament } from './ornament.js';
 
 export function renderCountdown() {
   const { event } = WEDDING;
@@ -18,6 +19,7 @@ export function renderCountdown() {
     </div>`).join('');
 
   return chapterShell('hitung', `
+    ${ornament('crescent', { className: 'countdown__ornament ornament--float', delay: 450, opacity: .32 })}
     <div class="countdown__grid reveal" role="timer" aria-live="off" aria-label="Hitung mundur menuju hari pernikahan">
       ${cells}
     </div>

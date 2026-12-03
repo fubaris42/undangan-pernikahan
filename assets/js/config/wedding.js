@@ -59,7 +59,9 @@ export const WEDDING = {
     venue: {
       name: 'Pendopo Agung Royal Ambarrukmo',
       address: 'Jl. Laksda Adisucipto No. 81, Caturtunggal, Depok, Sleman, Yogyakarta 55281',
-      maps: 'https://www.google.com/maps/search/?api=1&query=Royal+Ambarrukmo+Yogyakarta'
+      maps: 'https://www.google.com/maps/search/?api=1&query=Royal+Ambarrukmo+Yogyakarta',
+      /* Pratinjau peta tanpa API key (output=embed). */
+      mapEmbed: 'https://maps.google.com/maps?q=Pendopo+Agung+Royal+Ambarrukmo+Yogyakarta&z=16&hl=id&output=embed'
     }
   },
 
