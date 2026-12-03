@@ -141,7 +141,7 @@ export const WEDDING = {
     },
     penutup: {
       theme: 'closing', index: '10', side: 'Terima Kasih',
-      eyebrow: 'Terima Kasih', title: 'Merupakan kebahagiaan bagi kami'
+      eyebrow: 'Terima Kasih', title: 'Sebuah kehormatan bagi kami'
     }
   },
 
