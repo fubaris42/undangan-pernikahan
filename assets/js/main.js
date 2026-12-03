@@ -62,6 +62,11 @@ function bindStaticContent() {
       element.style.setProperty('--mandala-url', `url("${href}")`);
     }
   });
+
+  /* Reveal the cover mandala up front: it belongs to the closed cover, and
+     being visible lets it dissolve softly on open instead of blooming in
+     mid-transition and popping when the cover is hidden. */
+  cover?.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
 }
 
 /* --- CSR view rendering --- */

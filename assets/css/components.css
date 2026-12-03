@@ -98,6 +98,13 @@
 /* Mandalas join the reveal system without losing their watermark opacity. */
 .js .mandala { opacity: 0; }
 .js .mandala.is-visible { opacity: var(--mandala-opacity, .1); }
+/* Cover mandala dissolves softly with the opening envelope (fade + gentle
+   bloom outward), finishing before main.js hides #cover at ~1150ms so it
+   never pops out of existence. */
+.cover.is-open .cover__mandala {
+  opacity: 0; scale: 1.06;
+  transition: opacity .9s var(--ease), scale 1.05s var(--ease);
+}
 @keyframes mandala-spin { to { rotate: 360deg; } }
 
 /* --- Emerging SVG ornaments (assets/js/components/ornament.js) --- */
