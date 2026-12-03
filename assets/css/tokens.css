@@ -1,0 +1,142 @@
+/* ============================================================
+   DESIGN TOKENS — single source of truth for the visual system
+   Album-cover / architectural-target direction.
+   ============================================================ */
+:root {
+  /* --- Palette --- */
+  --ink: #14110D;
+  --ink-soft: #1E1913;
+  --ivory: #F6F1E7;
+  --linen: #EAE0CE;
+  --gold: #D8B24C;
+  --acid: #D8FF3E;
+  --paper: #FBF7EE;
+
+  /* --- Typography --- */
+  --font-display: 'Anton', 'Arial Black', Impact, sans-serif;
+  --font-body: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-accent: 'Cormorant Garamond', Georgia, serif;
+
+  --fs-hero: clamp(4.5rem, 15vw, 15rem);
+  --fs-cover: clamp(3.2rem, 13vw, 10.5rem);
+  --fs-chapter: clamp(2.6rem, 7vw, 6.2rem);
+  --fs-giant: clamp(5rem, 18vw, 17rem);
+  --fs-year: clamp(5rem, 12vw, 11rem);
+  --fs-count: clamp(2.5rem, 8.5vw, 6.5rem);
+  --fs-h3: clamp(1.5rem, 2.6vw, 2.25rem);
+  --fs-body: clamp(.95rem, 1.2vw, 1.0625rem);
+  --fs-small: .8125rem;
+  --fs-label: .625rem;
+  --fs-micro: .5625rem;
+
+  --lh-display: .84;
+  --lh-tight: 1.1;
+  --lh-body: 1.7;
+  --tracking-display: -.02em;
+  --tracking-label: .3em;
+  --tracking-wide: .18em;
+
+  /* --- Concentric border system --- */
+  --border-w: 1px;
+  --border-w-bold: 2px;
+  --frame-gap-1: clamp(.5rem, 1.4vw, 1.1rem);
+  --frame-gap-2: clamp(1rem, 2.8vw, 2.2rem);
+  --frame-gap-3: clamp(1.5rem, 4.2vw, 3.3rem);
+  --frame-color: rgba(216, 178, 76, .55);
+  --concentric-gap-1: .55rem;
+  --concentric-gap-2: 1.1rem;
+
+  /* --- Layout --- */
+  --gutter: clamp(2rem, 6vw, 4.5rem);
+  --max: 84rem;
+  --max-narrow: 58rem;
+  --section-y: clamp(4.5rem, 12vh, 9rem);
+  --dock-h: 4.75rem;
+  --radius: 0px;
+
+  /* --- Motion --- */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ease-curtain: cubic-bezier(.76, 0, .24, 1);
+  --dur-fast: .2s;
+  --dur: .45s;
+  --dur-slow: 1.05s;
+
+  /* --- Active chapter theme (overridden per chapter) --- */
+  --bg: var(--ink);
+  --fg: var(--ivory);
+  --muted: #B9AE9A;
+  --line: rgba(246, 241, 231, .2);
+  --accent: var(--acid);
+  --accent-ink: var(--ink);
+  --ring: rgba(216, 178, 76, .32);
+  --card: transparent;
+  --shadow: 0 24px 60px -32px rgba(20, 17, 13, .65);
+}
+
+/* Chapter color blocks. Every chapter sets its own token context. */
+.theme-ink {
+  --bg: var(--ink);
+  --fg: var(--ivory);
+  --muted: #B9AE9A;
+  --line: rgba(246, 241, 231, .2);
+  --accent: var(--acid);
+  --accent-ink: var(--ink);
+  --ring: rgba(216, 178, 76, .32);
+  --card: rgba(246, 241, 231, .03);
+}
+.theme-ivory {
+  --bg: var(--ivory);
+  --fg: var(--ink);
+  --muted: #6E685F;
+  --line: rgba(20, 17, 13, .2);
+  --accent: #7A5E33;
+  --accent-ink: var(--ivory);
+  --ring: rgba(20, 17, 13, .16);
+  --card: rgba(20, 17, 13, .02);
+}
+.theme-linen {
+  --bg: var(--linen);
+  --fg: var(--ink);
+  --muted: #5C554B;
+  --line: rgba(20, 17, 13, .2);
+  --accent: var(--ink);
+  --accent-ink: var(--ivory);
+  --ring: rgba(20, 17, 13, .16);
+  --card: rgba(251, 247, 238, .5);
+}
+.theme-gold {
+  --bg: var(--gold);
+  --fg: var(--ink);
+  --muted: #4A3A15;
+  --line: rgba(20, 17, 13, .28);
+  --accent: var(--ink);
+  --accent-ink: var(--ivory);
+  --ring: rgba(20, 17, 13, .2);
+  --card: rgba(251, 247, 238, .18);
+}
+.theme-paper {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --muted: #6E685F;
+  --line: rgba(20, 17, 13, .2);
+  --accent: #7A5E33;
+  --accent-ink: var(--ivory);
+  --ring: rgba(20, 17, 13, .16);
+  --card: rgba(20, 17, 13, .02);
+}
+
+/* Chapters that reveal the canvas behind them stay transparent. */
+.theme-hero, .theme-closing {
+  --bg: transparent;
+  --fg: var(--ivory);
+  --muted: #B9AE9A;
+  --line: rgba(246, 241, 231, .22);
+  --accent: var(--acid);
+  --accent-ink: var(--ink);
+  --ring: rgba(216, 178, 76, .34);
+  --card: rgba(20, 17, 13, .35);
+}
+
+/* Form error colors follow the chapter surface, not a global constant. */
+.theme-ink, .theme-hero, .theme-closing { --error: #F2A38F; }
+.theme-ivory, .theme-linen, .theme-gold, .theme-paper { --error: #8C3A32; }

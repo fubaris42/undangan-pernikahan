@@ -1,0 +1,50 @@
+/* Chapter 05 — akad, resepsi, and venue actions. */
+import { esc } from '../core/utils.js';
+import { icon } from '../core/dom.js';
+import { WEDDING } from '../config/wedding.js';
+import { chapterShell } from './chapter.js';
+
+function eventCard({ kind, time, iconName, delay = 0 }) {
+  const { event } = WEDDING;
+  return `
+    <article class="card reveal" style="--reveal-delay:${delay}ms">
+      <div class="event__head">
+        <span class="event__icon" aria-hidden="true">${icon(iconName)}</span>
+        <h3 class="event__kind">${esc(kind)}</h3>
+      </div>
+      <p class="event__time">${esc(time)}<small>${esc(event.timezone)}</small></p>
+      <p class="event__date">${esc(event.dayName)}, ${esc(event.fullDate)}</p>
+      <div class="event__venue">
+        <p class="event__venue-name">${esc(event.venue.name)}</p>
+        <p class="event__address">${esc(event.venue.address)}</p>
+      </div>
+      <div class="event__link">
+        <a class="text-link" href="${esc(event.venue.maps)}" target="_blank" rel="noopener noreferrer">
+          Buka Google Maps ${icon('arrow-right')}
+        </a>
+      </div>
+    </article>`;
+}
+
+export function renderEvents() {
+  const { event } = WEDDING;
+  return chapterShell('acara', `
+    <div class="grid-2">
+      ${eventCard({ kind: 'Akad Nikah', time: event.akad.time, iconName: 'diamond' })}
+      ${eventCard({ kind: 'Resepsi', time: event.resepsi.time, iconName: 'heart', delay: 120 })}
+    </div>
+    <div class="events__venue reveal">
+      <div>
+        <p class="eyebrow">Lokasi Acara</p>
+        <h3 class="h3" style="margin-top:.6rem">${esc(event.venue.name)}</h3>
+        <p class="lede" style="margin-top:.5rem">${esc(event.venue.address)}</p>
+      </div>
+      <div class="events__venue-actions">
+        <a class="btn btn--solid" href="${esc(event.venue.maps)}" target="_blank" rel="noopener noreferrer">
+          ${icon('map-pin')}<span>Petunjuk Arah</span>
+        </a>
+        <button type="button" class="btn btn--ghost" data-copy-address>${icon('copy')}<span>Salin Alamat</span></button>
+      </div>
+    </div>
+  `);
+}
