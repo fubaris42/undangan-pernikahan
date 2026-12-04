@@ -4,7 +4,7 @@
 export function createGrooves(canvas, config, { reducedMotion = false } = {}) {
   if (!canvas) return { start() {}, destroy() {}, setScrollVelocity() {} };
 
-  const ctx = canvas.getContext('2d', { alpha: true });
+  const ctx = canvas.getContext("2d", { alpha: true });
   if (!ctx) return { start() {}, destroy() {}, setScrollVelocity() {} };
 
   const state = {
@@ -26,7 +26,7 @@ export function createGrooves(canvas, config, { reducedMotion = false } = {}) {
     lastScrollY: window.scrollY,
     lastScrollTime: performance.now(),
     raf: null,
-    running: false
+    running: false,
   };
 
   function resize() {
@@ -46,7 +46,11 @@ export function createGrooves(canvas, config, { reducedMotion = false } = {}) {
     state.targetY = (y - 0.5) * 2;
 
     if (state.lastX !== null) {
-      const speed = Math.min(1, Math.hypot(event.clientX - state.lastX, event.clientY - state.lastY) / 90);
+      const speed = Math.min(
+        1,
+        Math.hypot(event.clientX - state.lastX, event.clientY - state.lastY) /
+          90,
+      );
       state.targetBoost = Math.max(state.targetBoost, speed);
     }
     state.lastX = event.clientX;
@@ -56,7 +60,8 @@ export function createGrooves(canvas, config, { reducedMotion = false } = {}) {
   function onNativeScroll() {
     const now = performance.now();
     const deltaTime = Math.max(16, now - state.lastScrollTime);
-    const velocity = Math.abs(window.scrollY - state.lastScrollY) / deltaTime * 1000;
+    const velocity =
+      (Math.abs(window.scrollY - state.lastScrollY) / deltaTime) * 1000;
     state.targetScrollBoost = Math.min(1, velocity / 1600);
     state.lastScrollY = window.scrollY;
     state.lastScrollTime = now;
@@ -76,7 +81,8 @@ export function createGrooves(canvas, config, { reducedMotion = false } = {}) {
     ctx.lineWidth = 1;
     for (let i = 0; i < config.ringCount; i += 1) {
       const progress = (i + 1) / config.ringCount;
-      const radius = (config.spacing * (i + 1) + energy * 26 * progress) * state.scale;
+      const radius =
+        (config.spacing * (i + 1) + energy * 26 * progress) * state.scale;
       if (radius > maxRadius) break;
 
       const alpha = (1 - progress * 0.72) * (0.75 + energy * 0.5);
@@ -86,18 +92,33 @@ export function createGrooves(canvas, config, { reducedMotion = false } = {}) {
       ctx.lineDashOffset = state.rotation * (i % 2 === 0 ? 40 : -40);
 
       ctx.beginPath();
-      ctx.arc(centerX, centerY, radius, state.rotation * (i % 2 === 0 ? 1 : -1), state.rotation * (i % 2 === 0 ? 1 : -1) + Math.PI * 2);
+      ctx.arc(
+        centerX,
+        centerY,
+        radius,
+        state.rotation * (i % 2 === 0 ? 1 : -1),
+        state.rotation * (i % 2 === 0 ? 1 : -1) + Math.PI * 2,
+      );
       ctx.stroke();
     }
 
     // A travelling arc makes the motion legible even at low velocity.
-    const sweepRadius = Math.min(maxRadius * 0.55, config.spacing * config.ringCount * state.scale);
+    const sweepRadius = Math.min(
+      maxRadius * 0.55,
+      config.spacing * config.ringCount * state.scale,
+    );
     ctx.globalAlpha = 0.55 + energy * 0.4;
     ctx.strokeStyle = config.strokeActive;
     ctx.setLineDash([]);
     ctx.lineWidth = 1.25;
     ctx.beginPath();
-    ctx.arc(centerX, centerY, sweepRadius, state.rotation * 2.4, state.rotation * 2.4 + Math.PI * (0.22 + energy * 0.35));
+    ctx.arc(
+      centerX,
+      centerY,
+      sweepRadius,
+      state.rotation * 2.4,
+      state.rotation * 2.4 + Math.PI * (0.22 + energy * 0.35),
+    );
     ctx.stroke();
     ctx.globalAlpha = 1;
   }
@@ -105,8 +126,10 @@ export function createGrooves(canvas, config, { reducedMotion = false } = {}) {
   function frame() {
     state.pointerX += (state.targetX - state.pointerX) * config.pointerEase;
     state.pointerY += (state.targetY - state.pointerY) * config.pointerEase;
-    state.pointerBoost += (state.targetBoost - state.pointerBoost) * config.velocityEase;
-    state.scrollBoost += (state.targetScrollBoost - state.scrollBoost) * config.velocityEase;
+    state.pointerBoost +=
+      (state.targetBoost - state.pointerBoost) * config.velocityEase;
+    state.scrollBoost +=
+      (state.targetScrollBoost - state.scrollBoost) * config.velocityEase;
     state.targetBoost *= 0.94;
     state.targetScrollBoost *= 0.9;
 
@@ -127,9 +150,9 @@ export function createGrooves(canvas, config, { reducedMotion = false } = {}) {
     }
     if (state.running) return;
     state.running = true;
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('scroll', onNativeScroll, { passive: true });
-    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("scroll", onNativeScroll, { passive: true });
+    document.addEventListener("visibilitychange", onVisibility);
     state.raf = window.requestAnimationFrame(frame);
   }
 
@@ -146,26 +169,25 @@ export function createGrooves(canvas, config, { reducedMotion = false } = {}) {
     state.running = false;
     if (state.raf) window.cancelAnimationFrame(state.raf);
     state.raf = null;
-    window.removeEventListener('pointermove', onPointerMove);
-    window.removeEventListener('scroll', onNativeScroll);
-    document.removeEventListener('visibilitychange', onVisibility);
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("scroll", onNativeScroll);
+    document.removeEventListener("visibilitychange", onVisibility);
   }
 
-  const resizeObserver = typeof ResizeObserver !== 'undefined'
-    ? new ResizeObserver(resize)
-    : null;
+  const resizeObserver =
+    typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
   resizeObserver?.observe(canvas);
-  window.addEventListener('resize', resize);
+  window.addEventListener("resize", resize);
 
   return {
     start,
     destroy() {
       destroy();
       resizeObserver?.disconnect();
-      window.removeEventListener('resize', resize);
+      window.removeEventListener("resize", resize);
     },
     setScrollVelocity(velocity) {
       state.targetScrollBoost = Math.min(1, Math.abs(velocity || 0) / 45);
-    }
+    },
   };
 }

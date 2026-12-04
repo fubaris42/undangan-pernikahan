@@ -1,12 +1,14 @@
 /* Chapter 09 — RSVP form + WhatsApp. */
-import { $, $$, cleanText, whatsAppDigits } from '../core/utils.js';
-import { icon } from '../core/dom.js';
-import { WEDDING } from '../config/wedding.js';
-import { chapterShell } from './chapter.js';
-import { createGuestbookStore } from '../core/store.js';
+import { $, $$, cleanText, whatsAppDigits } from "../core/utils.js";
+import { icon } from "../core/dom.js";
+import { WEDDING } from "../config/wedding.js";
+import { chapterShell } from "./chapter.js";
+import { createGuestbookStore } from "../core/store.js";
 
 export function renderRsvp() {
-  return chapterShell('rsvp', `
+  return chapterShell(
+    "rsvp",
+    `
     <div class="rsvp__grid">
       <form id="rsvpForm" class="card form reveal" novalidate aria-label="Formulir RSVP">
         <div class="field" id="nameField">
@@ -42,29 +44,30 @@ export function renderRsvp() {
         </div>
 
         <div class="form-status" id="formStatus" role="status" aria-live="polite">
-          ${icon('check')}
+          ${icon("check")}
           <span id="formStatusText">Ucapan Anda sudah tersimpan. Terima kasih!</span>
         </div>
 
         <div class="form-actions">
-          <button type="submit" name="action" value="wa" class="btn btn--solid">${icon('whatsapp')}<span>Kirim via WhatsApp</span></button>
+          <button type="submit" name="action" value="wa" class="btn btn--solid">${icon("whatsapp")}<span>Kirim via WhatsApp</span></button>
           <button type="submit" name="action" value="save" class="btn btn--ghost">Simpan Saja</button>
         </div>
         <p class="form-note">Ucapan tersimpan di perangkat ini dan akan tampil di buku tamu. Dengan mengirim, Anda juga membuka WhatsApp untuk meneruskan konfirmasi kepada mempelai.</p>
       </form>
     </div>
-  `);
+  `,
+  );
 }
 
-export function initRsvp({ guestName = '', toast }) {
-  const form = $('#rsvpForm');
+export function initRsvp({ guestName = "", toast }) {
+  const form = $("#rsvpForm");
   if (!form) return;
 
   const coupleLabel = `${WEDDING.couple.groom.nick} & ${WEDDING.couple.bride.nick}`;
   const store = createGuestbookStore(coupleLabel);
-  const input = $('#guestInput');
-  const status = $('#formStatus');
-  const statusText = $('#formStatusText');
+  const input = $("#guestInput");
+  const status = $("#formStatus");
+  const statusText = $("#formStatusText");
   const radios = $$('input[name="attendance"]', form);
   let statusTimer = null;
 
@@ -73,82 +76,100 @@ export function initRsvp({ guestName = '', toast }) {
   function showStatus(message) {
     if (!status || !statusText) return;
     statusText.textContent = message;
-    status.classList.add('is-visible');
+    status.classList.add("is-visible");
     window.clearTimeout(statusTimer);
-    statusTimer = window.setTimeout(() => status.classList.remove('is-visible'), 9000);
+    statusTimer = window.setTimeout(
+      () => status.classList.remove("is-visible"),
+      9000,
+    );
   }
 
   function setFieldError(fieldId, hasError) {
     const field = document.getElementById(fieldId);
     if (!field) return;
-    field.classList.toggle('has-error', hasError);
-    field.querySelectorAll('input, select, textarea').forEach((control) => {
-      control.setAttribute('aria-invalid', hasError ? 'true' : 'false');
+    field.classList.toggle("has-error", hasError);
+    field.querySelectorAll("input, select, textarea").forEach((control) => {
+      control.setAttribute("aria-invalid", hasError ? "true" : "false");
     });
   }
 
   function validate() {
-    const name = input ? input.value.trim() : '';
+    const name = input ? input.value.trim() : "";
     const attendance = form.querySelector('input[name="attendance"]:checked');
     const nameInvalid = name.length < 2;
     const attendanceInvalid = !attendance;
-    setFieldError('nameField', nameInvalid);
-    setFieldError('attendanceField', attendanceInvalid);
-    if (nameInvalid) { input?.focus(); return false; }
-    if (attendanceInvalid) { radios[0]?.focus(); return false; }
+    setFieldError("nameField", nameInvalid);
+    setFieldError("attendanceField", attendanceInvalid);
+    if (nameInvalid) {
+      input?.focus();
+      return false;
+    }
+    if (attendanceInvalid) {
+      radios[0]?.focus();
+      return false;
+    }
     return true;
   }
 
-  input?.addEventListener('input', () => {
-    if (input.value.trim().length >= 2) setFieldError('nameField', false);
+  input?.addEventListener("input", () => {
+    if (input.value.trim().length >= 2) setFieldError("nameField", false);
   });
-  radios.forEach((radio) => radio.addEventListener('change', () => setFieldError('attendanceField', false)));
+  radios.forEach((radio) =>
+    radio.addEventListener("change", () =>
+      setFieldError("attendanceField", false),
+    ),
+  );
 
   function whatsAppUrl(entry) {
     const digits = whatsAppDigits(WEDDING.whatsapp);
-    if (!digits) return '';
+    if (!digits) return "";
     const lines = [
       `*RSVP Undangan Pernikahan ${coupleLabel}*`,
-      '',
+      "",
       `Nama: ${entry.name}`,
-      `Kehadiran: ${entry.attendance}`
+      `Kehadiran: ${entry.attendance}`,
     ];
-    if (entry.attendance === 'Hadir') lines.push(`Jumlah: ${entry.guests} orang`);
-    if (entry.message) lines.push('', `Ucapan: ${entry.message}`);
-    return `https://wa.me/${digits}?text=${encodeURIComponent(lines.join('\n'))}`;
+    if (entry.attendance === "Hadir")
+      lines.push(`Jumlah: ${entry.guests} orang`);
+    if (entry.message) lines.push("", `Ucapan: ${entry.message}`);
+    return `https://wa.me/${digits}?text=${encodeURIComponent(lines.join("\n"))}`;
   }
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!validate()) return;
 
     const submitter = event.submitter || document.activeElement;
-    const action = submitter && submitter.value === 'wa' ? 'wa' : 'save';
+    const action = submitter && submitter.value === "wa" ? "wa" : "save";
     const entry = store.normalise({
       name: cleanText(input.value, 60),
-      attendance: form.querySelector('input[name="attendance"]:checked')?.value || '',
-      guests: Math.min(3, Math.max(1, Number($('#guestsSelect')?.value) || 1)),
-      message: cleanText($('#messageInput')?.value, 500),
-      ts: Date.now()
+      attendance:
+        form.querySelector('input[name="attendance"]:checked')?.value || "",
+      guests: Math.min(3, Math.max(1, Number($("#guestsSelect")?.value) || 1)),
+      message: cleanText($("#messageInput")?.value, 500),
+      ts: Date.now(),
     });
     if (!entry) return;
 
-    showStatus(action === 'wa'
-      ? 'Ucapan tersimpan. Membuka WhatsApp untuk mengirim konfirmasi…'
-      : 'Ucapan tersimpan di perangkat ini. Kirim juga via WhatsApp agar sampai kepada mempelai.');
-    toast('Ucapan tersimpan.');
+    showStatus(
+      action === "wa"
+        ? "Ucapan tersimpan. Membuka WhatsApp untuk mengirim konfirmasi…"
+        : "Ucapan tersimpan di perangkat ini. Kirim juga via WhatsApp agar sampai kepada mempelai.",
+    );
+    toast("Ucapan tersimpan.");
 
-    const messageInput = $('#messageInput');
-    if (messageInput) messageInput.value = '';
+    const messageInput = $("#messageInput");
+    if (messageInput) messageInput.value = "";
 
-    if (action !== 'wa') return;
+    if (action !== "wa") return;
     const url = whatsAppUrl(entry);
     if (!url) {
-      toast('Nomor WhatsApp belum diatur pada WEDDING_CONFIG.', 'error');
+      toast("Nomor WhatsApp belum diatur pada WEDDING_CONFIG.", "error");
       return;
     }
-    const popup = window.open(url, '_blank');
+    const popup = window.open(url, "_blank");
     if (popup) popup.opener = null;
-    else toast('Izinkan pop-up untuk membuka WhatsApp, lalu coba lagi.', 'error');
+    else
+      toast("Izinkan pop-up untuk membuka WhatsApp, lalu coba lagi.", "error");
   });
 }

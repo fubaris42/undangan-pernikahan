@@ -1,13 +1,13 @@
 /* Chapter 03 — couple profile cards with concentric frames. */
-import { esc } from '../core/utils.js';
-import { icon } from '../core/dom.js';
-import { WEDDING } from '../config/wedding.js';
-import { chapterShell } from './chapter.js';
-import { ornament } from './ornament.js';
+import { esc } from "../core/utils.js";
+import { icon } from "../core/dom.js";
+import { WEDDING } from "../config/wedding.js";
+import { chapterShell } from "./chapter.js";
+import { ornament } from "./ornament.js";
 
 function person(key) {
   const p = WEDDING.couple[key];
-  const role = key === 'groom' ? 'Putra dari' : 'Putri dari';
+  const role = key === "groom" ? "Putra dari" : "Putri dari";
   return `
     <article class="person reveal">
       <div class="person__media">
@@ -17,7 +17,7 @@ function person(key) {
       <span class="person__role">${role}</span>
       <p class="person__parents">${esc(p.parents)}</p>
       <a class="text-link person__link" href="${esc(p.instagram)}" target="_blank" rel="noopener noreferrer">
-        ${icon('instagram')}
+        ${icon("instagram")}
         <span class="sr-only">Instagram </span>
         <span>${esc(p.instagramHandle)}</span>
       </a>
@@ -25,12 +25,15 @@ function person(key) {
 }
 
 export function renderCouple() {
-  return chapterShell('mempelai', `
-    ${ornament('flower', { className: 'mempelai__ornament ornament--spin', delay: 420, opacity: .3 })}
+  return chapterShell(
+    "mempelai",
+    `
+    ${ornament("flower", { className: "mempelai__ornament ornament--spin", delay: 420, opacity: 0.3 })}
     <div class="couple__grid">
-      ${person('groom')}
+      ${person("groom")}
       <div class="couple__amp" aria-hidden="true">&amp;</div>
-      ${person('bride')}
+      ${person("bride")}
     </div>
-  `);
+  `,
+  );
 }

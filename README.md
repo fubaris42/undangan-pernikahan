@@ -80,19 +80,19 @@ ikut dalam repo (lihat `.gitignore`).
 
 Buka **`assets/js/config/wedding.js`**. Semua data pernikahan ada di objek `WEDDING`.
 
-| Bagian | Fungsi |
-|---|---|
-| `couple.groom` / `couple.bride` | Nama panggilan, nama lengkap, orang tua, Instagram, foto |
-| `event.dateISO` / `event.endISO` | Tanggal & jam akad/resepsi (format ISO 8601, `+07:00` = WIB) |
-| `event.venue` | Nama gedung, alamat, link Google Maps, URL pratinjau peta (`mapEmbed`) |
-| `gift.accounts` | Rekening (`bank`, `number`, `holder`) |
-| `whatsapp` | Nomor WhatsApp mempelai (`628…` atau `08…`) |
-| `verse` | Ayat, terjemahan, dan sumber |
-| `story` | Linimasa hubungan (`year`, `title`, `text`) |
-| `gallery` | Foto (`src`, `alt`, `w`, `h`, `caption`) |
-| `chapters` | Tema warna (`theme`), judul, dan teks pengantar tiap chapter |
-| `nav` | Item dock bawah |
-| `motion` | URL CDN, parameter Lenis, canvas, dan scrub |
+| Bagian                           | Fungsi                                                                 |
+| -------------------------------- | ---------------------------------------------------------------------- |
+| `couple.groom` / `couple.bride`  | Nama panggilan, nama lengkap, orang tua, Instagram, foto               |
+| `event.dateISO` / `event.endISO` | Tanggal & jam akad/resepsi (format ISO 8601, `+07:00` = WIB)           |
+| `event.venue`                    | Nama gedung, alamat, link Google Maps, URL pratinjau peta (`mapEmbed`) |
+| `gift.accounts`                  | Rekening (`bank`, `number`, `holder`)                                  |
+| `whatsapp`                       | Nomor WhatsApp mempelai (`628…` atau `08…`)                            |
+| `verse`                          | Ayat, terjemahan, dan sumber                                           |
+| `story`                          | Linimasa hubungan (`year`, `title`, `text`)                            |
+| `gallery`                        | Foto (`src`, `alt`, `w`, `h`, `caption`)                               |
+| `chapters`                       | Tema warna (`theme`), judul, dan teks pengantar tiap chapter           |
+| `nav`                            | Item dock bawah                                                        |
+| `motion`                         | URL CDN, parameter Lenis, canvas, dan scrub                            |
 
 ### Mengganti foto & ornamen
 
@@ -115,18 +115,18 @@ Setiap chapter mendapat token sendiri lewat kelas `.theme-ink`, `.theme-ivory`,
 
 ## 3. Routing & personalisasi
 
-| Route | Chapter |
-|---|---|
-| `#/hero` | Album cover / hero |
-| `#/verse` | Ayat & doa |
-| `#/mempelai` | Profil mempelai |
-| `#/hitung` | Hitung mundur |
-| `#/acara` | Akad & resepsi |
-| `#/cerita` | Linimasa hubungan |
-| `#/galeri` | Galeri foto |
-| `#/hadiah` | Amplop digital |
-| `#/rsvp` | Form RSVP & buku tamu |
-| `#/penutup` | Penutup |
+| Route        | Chapter               |
+| ------------ | --------------------- |
+| `#/hero`     | Album cover / hero    |
+| `#/verse`    | Ayat & doa            |
+| `#/mempelai` | Profil mempelai       |
+| `#/hitung`   | Hitung mundur         |
+| `#/acara`    | Akad & resepsi        |
+| `#/cerita`   | Linimasa hubungan     |
+| `#/galeri`   | Galeri foto           |
+| `#/hadiah`   | Amplop digital        |
+| `#/rsvp`     | Form RSVP & buku tamu |
+| `#/penutup`  | Penutup               |
 
 ### Link tamu
 

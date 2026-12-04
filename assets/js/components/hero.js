@@ -1,16 +1,18 @@
 /* Chapter 01 — oversized album-cover hero. */
-import { esc } from '../core/utils.js';
-import { icon } from '../core/dom.js';
-import { WEDDING } from '../config/wedding.js';
-import { chapterShell } from './chapter.js';
-import { ornament } from './ornament.js';
+import { esc } from "../core/utils.js";
+import { icon } from "../core/dom.js";
+import { WEDDING } from "../config/wedding.js";
+import { chapterShell } from "./chapter.js";
+import { ornament } from "./ornament.js";
 
 export function renderHero() {
   const { couple, event } = WEDDING;
-  const rings = Array.from({ length: 6 }, () => '<i></i>').join('');
+  const rings = Array.from({ length: 6 }, () => "<i></i>").join("");
 
-  return chapterShell('hero', `
-    ${ornament('star8', { className: 'hero__ornament ornament--spin ornament--float', delay: 550, opacity: .38 })}
+  return chapterShell(
+    "hero",
+    `
+    ${ornament("star8", { className: "hero__ornament ornament--spin ornament--float", delay: 550, opacity: 0.38 })}
     <div class="hero__rings" aria-hidden="true">${rings}</div>
     <div class="hero__grid">
       <div class="hero__copy reveal reveal--grand">
@@ -29,8 +31,8 @@ export function renderHero() {
           <span>${esc(event.city)}, Indonesia</span>
         </div>
         <div class="hero__actions">
-          <a class="btn btn--solid" href="#/acara">${icon('arrow-down')}<span>Lihat Acara</span></a>
-          <button type="button" class="btn btn--ghost" data-save-date>${icon('calendar')}<span>Simpan Tanggal</span></button>
+          <a class="btn btn--solid" href="#/acara">${icon("arrow-down")}<span>Lihat Acara</span></a>
+          <button type="button" class="btn btn--ghost" data-save-date>${icon("calendar")}<span>Simpan Tanggal</span></button>
         </div>
         <p class="hero__scroll" aria-hidden="true">Gulir untuk menjelajah</p>
       </div>
@@ -43,5 +45,6 @@ export function renderHero() {
         </div>
       </div>
     </div>
-  `);
+  `,
+  );
 }

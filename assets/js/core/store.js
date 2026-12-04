@@ -1,25 +1,30 @@
 /* Per-couple localStorage guestbook store (static hosting, no backend). */
-import { cleanText, slugify, safeJsonParse } from './utils.js';
+import { cleanText, slugify, safeJsonParse } from "./utils.js";
 
-const ATTENDANCE = ['Hadir', 'Tidak Hadir', 'Masih Ragu'];
+const ATTENDANCE = ["Hadir", "Tidak Hadir", "Masih Ragu"];
 
 function normalise(entry) {
-  if (!entry || typeof entry !== 'object') return null;
+  if (!entry || typeof entry !== "object") return null;
   const name = cleanText(entry.name, 60);
-  const attendance = ATTENDANCE.includes(entry.attendance) ? entry.attendance : '';
+  const attendance = ATTENDANCE.includes(entry.attendance)
+    ? entry.attendance
+    : "";
   if (name.length < 2 || !attendance) return null;
   return {
-    id: typeof entry.id === 'string' ? entry.id : `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    id:
+      typeof entry.id === "string"
+        ? entry.id
+        : `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     name,
     attendance,
     guests: Math.min(3, Math.max(1, Number(entry.guests) || 1)),
     message: cleanText(entry.message, 500),
-    ts: Number(entry.ts) || Date.now()
+    ts: Number(entry.ts) || Date.now(),
   };
 }
 
 export function createGuestbookStore(coupleLabel) {
-  const key = `rsvp-${slugify(coupleLabel) || 'undangan'}-v1`;
+  const key = `rsvp-${slugify(coupleLabel) || "undangan"}-v1`;
 
   function load() {
     try {

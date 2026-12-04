@@ -14,15 +14,19 @@ const rays = Array.from({ length: 12 }, (_, i) => {
   const x2 = (60 + Math.cos(angle) * outer).toFixed(1);
   const y2 = (60 + Math.sin(angle) * outer).toFixed(1);
   return `M${x1} ${y1}L${x2} ${y2}`;
-}).join('');
+}).join("");
 
-const flowerPetals = Array.from({ length: 8 }, (_, i) =>
-  `<ellipse pathLength="1" cx="60" cy="26" rx="10" ry="18" transform="rotate(${i * 45} 60 60)"/>`
-).join('');
+const flowerPetals = Array.from(
+  { length: 8 },
+  (_, i) =>
+    `<ellipse pathLength="1" cx="60" cy="26" rx="10" ry="18" transform="rotate(${i * 45} 60 60)"/>`,
+).join("");
 
-const bloomPetals = Array.from({ length: 6 }, (_, i) =>
-  `<ellipse pathLength="1" cx="120" cy="21" rx="3.6" ry="8" transform="rotate(${i * 60} 120 32)"/>`
-).join('');
+const bloomPetals = Array.from(
+  { length: 6 },
+  (_, i) =>
+    `<ellipse pathLength="1" cx="120" cy="21" rx="3.6" ry="8" transform="rotate(${i * 60} 120 32)"/>`,
+).join("");
 
 export const ORNAMENTS = {
   /* Rub el Hizb — two stacked squares, circle, seed dot. */
@@ -102,7 +106,7 @@ export const ORNAMENTS = {
     <path pathLength="1" d="M68 40Q58 50 46 48Q52 38 68 40Z"/>
     <path pathLength="1" d="M172 24Q182 14 194 16Q188 26 172 24Z"/>
     <path pathLength="1" d="M172 40Q182 50 194 48Q188 38 172 40Z"/>
-  </svg>`
+  </svg>`,
 };
 
 /**
@@ -110,7 +114,10 @@ export const ORNAMENTS = {
  * IntersectionObserver: add `.ornament--draw` for the stroke-draw
  * emerge, `.ornament--spin` / `.ornament--float` for idle motion.
  */
-export function ornament(name, { className = '', delay = 0, opacity = 0.5 } = {}) {
-  const body = ORNAMENTS[name] || '';
+export function ornament(
+  name,
+  { className = "", delay = 0, opacity = 0.5 } = {},
+) {
+  const body = ORNAMENTS[name] || "";
   return `<span class="ornament reveal ${className}" style="--reveal-delay:${delay}ms;--orn-opacity:${opacity}" aria-hidden="true">${body}</span>`;
 }
